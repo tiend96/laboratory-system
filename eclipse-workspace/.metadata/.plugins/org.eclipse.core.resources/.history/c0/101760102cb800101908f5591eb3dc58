@@ -1,0 +1,9 @@
+package com.laboratory.laboratory_system.report;
+
+public interface ReportService {
+    byte[] generateTestResultPdf(
+    		String patientName, 
+    		String doctorName,
+    		String orderId,
+    		String testDate) throws Exception;
+}

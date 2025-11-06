@@ -1,0 +1,18 @@
+package com.laboratory.frontend.client.model;
+
+public class Doctor {
+	
+	private Long id;
+	private String firstName;
+	private String lastName;
+	private String practiceName;
+	private String email;
+	private String phone;
+	
+	public Long getId() {
+		return id;
+	}
+	
+	public 
+
+}

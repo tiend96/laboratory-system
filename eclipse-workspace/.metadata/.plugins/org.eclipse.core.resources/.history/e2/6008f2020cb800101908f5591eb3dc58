@@ -1,0 +1,17 @@
+package com.laboratory.laboratory_system;
+
+import net.sf.jasperreports.engine.JasperCompileManager;
+
+public class JasperTest {
+    public static void main(String[] args) {
+        try {
+            System.out.println("✅ JasperReports ist installiert!");
+            System.out.println("📦 Version: " + 
+                JasperCompileManager.class.getPackage().getImplementationVersion());
+            System.out.println("🚀 Bereit für PDF-Reports!");
+        } catch (Exception e) {
+            System.out.println("❌ Fehler: JasperReports nicht gefunden!");
+            e.printStackTrace();
+        }
+    }
+}

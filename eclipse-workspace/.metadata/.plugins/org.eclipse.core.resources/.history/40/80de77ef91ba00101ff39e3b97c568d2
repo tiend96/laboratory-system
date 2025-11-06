@@ -1,0 +1,67 @@
+package com.laboratory.frontend.client.model;
+
+public class TestOrder {
+	
+	private Long id;
+	private String orderNumber;
+	private String orderDate;
+	private String status;
+	private String priority;
+	private String sampleType;
+	
+	private String patientName;
+	private String doctorName;
+	private String testTypeNames;
+	
+	public TestOrder(Long id, String orderNumber, String orderDate,
+			String status, String priority, String sampleType, String patientName,
+			String doctorName, String testTypeNames) {
+		
+		this.id = id;
+		this.orderNumber = orderNumber;
+		this.orderDate = orderDate;
+		this.status = status;
+		this.priority = priority;
+		this.sampleType = sampleType;
+		this.patientName = patientName;
+		this.doctorName = doctorName;
+		this.testTypeNames = testTypeNames;
+	}
+	
+	public Long getId() {
+		return id;
+	}
+
+	public String getOrderNumber() {
+		return orderNumber;
+	}
+	
+	public String getOrderDate() {
+		return orderDate;
+	}
+	
+	public String getStatus() {
+		return status;
+	}
+	
+	public String getPriority() {
+		return priority;
+	}
+	
+	public String getSampleType() {
+		return sampleType;
+	}
+	
+	public String getPatientName() {
+		return patientName;
+	}
+	
+	public String getDoctorName() {
+		return doctorName;
+	}
+	
+	public String getTestTypeNames() {
+		return testTypeNames;
+	}
+	
+}

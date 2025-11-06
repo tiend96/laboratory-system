@@ -1,0 +1,5 @@
+package com.laboratory.laboratory_system.service;
+
+public class DoctorService {
+
+}

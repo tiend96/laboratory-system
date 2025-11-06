@@ -1,0 +1,46 @@
+package com.laboratory.laboratory_system.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.laboratory.laboratory_system.report.ReportService;
+
+
+
+@RestController
+@RequestMapping("/api/reports")
+public class ReportController {
+	
+	@Autowired
+    private ReportService reportService;
+	
+	@GetMapping("/test-pdf")
+    public ResponseEntity<byte[]> generateTestPdf(
+            @RequestParam String patientName) {
+        
+        try {
+            // Service aufrufen
+            byte[] pdfBytes = reportService.generateTestResultPdf(patientName);
+
+         // HTTP Headers setzen
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            headers.setContentDispositionFormData("attachment", "befund.pdf");
+            
+            // PDF als Response zurückgeben
+            return ResponseEntity.ok()
+                    .headers(headers)
+                    .body(pdfBytes);
+                    
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.internalServerError().build();
+        }
+    }
+}

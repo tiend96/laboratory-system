@@ -1,0 +1,19 @@
+package com.laboratory.laboratory_system.service;
+
+import com.laboratory.laboratory_system.entity.Doctor;
+import com.laboratory.laboratory_system.repository.DoctorRepository;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+
+
+public class DoctorServiceImpl {
+	private final DoctorRepository doctorRepository;
+	
+	 public DoctorServiceImpl(DoctorRepository doctorRepository) {
+	        this.doctorRepository = doctorRepository;
+	    }
+	 
+	 
+
+}

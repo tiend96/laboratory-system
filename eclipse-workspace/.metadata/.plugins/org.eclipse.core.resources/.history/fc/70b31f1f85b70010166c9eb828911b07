@@ -1,0 +1,30 @@
+package com.laboratory.laboratory_system.service;
+
+import org.springframework.stereotype.Service;
+import com.laboratory.laboratory_system.entity.TestOrder;
+import com.laboratory.laboratory_system.repository.DoctorRepository;
+import com.laboratory.laboratory_system.repository.PatientRepository;
+import com.laboratory.laboratory_system.repository.TestOrderRepository;
+import com.laboratory.laboratory_system.entity.TestResult;
+import com.laboratory.laboratory_system.repository.TestResultRepository;
+import com.laboratory.laboratory_system.repository.TestTypeRepository;
+
+import java.util.List;
+
+@Service
+public class TestResultServiceImpl {
+	
+	private final TestOrderRepository testOrderRepository;
+	private final TestResultRepository testResultRepository;
+	
+	public TestResultServiceImpl(
+	        TestOrderRepository testOrderRepository,
+	        TestResultRepository testResultRepository
+	){
+	    this.testOrderRepository = testOrderRepository;
+	    this.testResultRepository = testResultRepository;
+	}
+	
+	
+
+}

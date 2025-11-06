@@ -1,0 +1,14 @@
+package com.laboratory.frontend.client;
+
+import com.google.gwt.core.client.EntryPoint;
+import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.RootPanel;
+
+public class Laboratory_frontend implements EntryPoint {
+    
+    @Override
+    public void onModuleLoad() {
+        Label hello = new Label("Hello GWT!");
+        RootPanel.get().add(hello);
+    }
+}

@@ -1,0 +1,91 @@
+package com.laboratory.laboratory_system.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "TestTypes")
+public class TestType {
+	
+		@Id
+		@GeneratedValue(strategy = GenerationType.IDENTITY)
+		private Long id;
+		
+		@Column(nullable = false, length = 100)
+		private String name;
+		
+		@Column(nullable = false, unique = true, length = 20)
+		private String code;
+		
+		@Column(nullable = true, length = 500)
+		private String description;
+		
+		@Column(nullable = false)
+		private Integer turnaroundTime;
+		
+		
+		// Constructors
+		public TestType() {
+			
+		}
+		
+		public TestType(String name, String code, String description, Integer turnaroundTime) {
+			this.name = name;
+			this.code = code;
+			this.description = description;
+			this.turnaroundTime = turnaroundTime;
+		}
+		
+		public Long getId() {
+			return id;
+		}
+		
+		public void setId(Long id) {
+			this.id = id;
+		}
+		
+		public String getFirstName() {
+			return firstName;
+		}
+		
+		public void setFirstName(String firstName) {
+			this.firstName = firstName; 
+		}
+		
+		public String getLastName() {
+			return lastName;
+		}
+		
+		public void setLastName(String lastName) {
+			this.lastName = lastName; 
+		}
+		
+		public String getPracticeName() {
+			return practiceName;
+		}
+		
+		public void setPracticeName(String practiceName) {
+			this.practiceName = practiceName; 
+		}
+		
+		public String getEmail() {
+			return email;
+		}
+		
+		public void setEmail(String email) {
+			this.email = email; 
+		}
+		
+		public String getPhone() {
+			return phone;
+		}
+		
+		public void setPhone(String phone) {
+			this.phone = phone; 
+		}
+		
+		
+		
+
+
+}
+

@@ -1,0 +1,13 @@
+package com.laboratory.laboratory_system.controller;
+
+import com.laboratory.laboratory_system.entity.Doctor;
+import com.laboratory.laboratory_system.service.DoctorService;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/doctors")
+public class DoctorController {
+
+}

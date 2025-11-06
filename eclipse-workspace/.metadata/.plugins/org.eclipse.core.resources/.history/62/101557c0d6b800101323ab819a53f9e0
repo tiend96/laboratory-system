@@ -1,0 +1,5 @@
+package com.laboratory.frontend.client.service.callback;
+
+public class PatientCallback {
+
+}

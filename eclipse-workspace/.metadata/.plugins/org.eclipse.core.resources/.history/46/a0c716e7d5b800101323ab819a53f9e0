@@ -1,0 +1,5 @@
+package com.laboratory.frontend.client.service;
+
+public class PatientService {
+
+}

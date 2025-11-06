@@ -1,0 +1,105 @@
+package com.laboratory.frontend.client.view;
+
+import java.util.List;
+
+import com.google.gwt.event.dom.client.KeyUpEvent;
+import com.google.gwt.user.client.ui.FlexTable;
+import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.TextBox;
+import com.google.gwt.user.client.ui.VerticalPanel;
+import com.laboratory.frontend.client.service.DoctorService;
+import com.laboratory.frontend.client.service.callback.DoctorCallback;
+import com.laboratory.frontend.client.model.Doctor;
+import com.google.gwt.event.dom.client.KeyUpHandler;
+import com.google.gwt.event.dom.client.KeyUpEvent;
+
+public class DoctorView extends VerticalPanel {
+	
+	private FlexTable doctorTable;
+	private Label statusLabel;
+	private TextBox searchBox;
+	
+	private DoctorService doctorService;
+	
+	public DoctorView() {
+		doctorService = new DoctorService();
+		buildUI();
+		loadDoctors();
+	}
+	
+	private void buildUI() {
+	    	
+	    	this.setSpacing(15);
+	    	Label title = new Label("Patienten-Liste");
+	    	this.add(title);
+	    	
+	    	searchBox = new TextBox();
+	    	searchBox.setWidth("300px");
+	    	searchBox.getElement().setAttribute("placeholder", "Suche nach Doktornamen oder Praxisnamen");	    	
+	    	
+	    	searchBox.addKeyUpHandler(new KeyUpHandler() {
+	    		@Override
+	    		public void onKeyUp(KeyUpEvent event) {
+	    			String searchTerm = searchBox.getText().trim();
+	    			performSearch(searchTerm);
+	    		}
+	    	});
+	    	
+	    	this.add(searchBox);
+	    	
+	    	doctorTable = new FlexTable();
+	    	doctorTable.setBorderWidth(1);
+	    	
+	    	createTableHeader();
+	    	
+	    	this.add(doctorTable);
+	    	
+	    	statusLabel = new Label("");
+	    	this.add(statusLabel);
+	    }
+	
+	private void createTableHeader() {
+        doctorTable.setText(0, 0, "ID");
+        doctorTable.setText(0, 1, "Vorname");
+        doctorTable.setText(0, 2, "Nachname");
+        doctorTable.setText(0, 3, "Praxisname");
+        doctorTable.setText(0, 4, "Email");
+        doctorTable.setText(0, 5, "Telefon Nr.");
+    }
+	
+	private void loadDoctors() {
+	    	
+	    	doctorService.getAllDoctors(new DoctorCallback() {
+	    		 
+	    		@Override
+	    		public void onSuccess(List<Doctor> doctors) {
+	    			displayDoctors(doctors);
+	    			statusLabel.setText(doctors.size() + " Doktoren geladen.");
+	    		}
+	    		
+	    		@Override
+	    		public void onError(String errorMessage) {
+	    			statusLabel.setText("Fehler: " + errorMessage);
+	    		}
+	    	});
+	    }
+	
+	private void displayDoctors(List<Doctor> doctors) {
+    	while (doctorTable.getRowCount() > 1) {
+    		doctorTable.removeRow(1);
+    	}
+    	
+    	for (int i = 0; i < doctors.size(); i++) {
+    		Doctor doctor = doctors.get(i);
+    		
+    		int row = i + 1;
+            doctorTable.setText(row, 0, String.valueOf(doctor.getId()));
+            doctorTable.setText(row, 1, doctor.getFirstName());
+            doctorTable.setText(row, 2, doctor.getLastName());
+            doctorTable.setText(row, 3, doctor.getPracticeName());
+            doctorTable.setText(row, 4, doctor.getEmail());
+            doctorTable.setText(row, 5, doctor.getPhone());
+    	}
+    }
+
+}

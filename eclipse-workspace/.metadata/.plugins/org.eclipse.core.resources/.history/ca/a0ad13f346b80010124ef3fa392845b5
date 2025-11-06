@@ -1,0 +1,54 @@
+package com.laboratory.frontend.client;
+
+import com.google.gwt.core.client.EntryPoint;
+import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.RootPanel;
+import com.google.gwt.user.client.ui.VerticalPanel;
+import com.google.gwt.user.client.ui.HorizontalPanel;
+import com.google.gwt.user.client.ui.Button;
+
+public class Laboratory_frontend implements EntryPoint {
+	
+	private VerticalPanel contentArea;
+    
+	@Override
+	public void onModuleLoad() {
+	    VerticalPanel mainLayout = new VerticalPanel();
+	    mainLayout.setSpacing(20);
+	    mainLayout.setWidth("100%");
+	    
+	    Label header = new Label("Laboratory Order Management System");
+	    mainLayout.add(header);
+	    
+	    HorizontalPanel navigation = new HorizontalPanel();
+	    navigation.setSpacing(10);
+	    
+	    Button patientsBtn = new Button("Patienten");
+	    Button doctorsBtn = new Button("Ärzte");
+	    Button ordersBtn = new Button("Aufträge");
+	    Button resultsBtn = new Button("Ergebnisse");
+	    
+	    navigation.add(patientsBtn);
+	    navigation.add(doctorsBtn);
+	    navigation.add(ordersBtn);
+	    navigation.add(resultsBtn);
+	    
+	    mainLayout.add(navigation);
+	    
+	    contentArea = new VerticalPanel(); 
+	    contentArea.setSpacing(10);
+	    contentArea.setWidth("100%");
+	    
+	    Label welcomeMsg = new Label("Willkommen! Wähle oben eine Kategorie aus.");
+	    contentArea.add(welcomeMsg);
+	    
+	    mainLayout.add(contentArea);
+	    
+	    Label footer = new Label("🔗 Backend: http://localhost:8080 | GWT Laboratory System v1.0");
+	    mainLayout.add(footer);
+	    
+	    RootPanel.get().add(mainLayout);	    
+	}
+	
+	
+}

@@ -1,0 +1,44 @@
+package com.laboratory.laboratory_system.service;
+
+import com.laboratory.laboratory_system.entity.TestType;
+import com.laboratory.laboratory_system.repository.TestTypeRepository;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class TestTypeServiceImpl implements TestTypeService {
+	
+	private final TestTypeRepository testTypeRepository;
+	
+	public TestTypeServiceImpl(TestTypeRepository testTypeRepository) {
+	        this.testTypeRepository = testTypeRepository;
+	    }
+
+	@Override
+	public TestType saveTestType(TestType testType) {
+		if(testType == null) {
+			throw new RuntimeException ("testType field is empty");
+		}
+		return testTypeRepository.save(testType);
+	}
+
+	@Override
+	public List<TestType> getAllTestTypes() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public TestType getTasteTypeById(Long id) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public void deleteTestType(Long id) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+}

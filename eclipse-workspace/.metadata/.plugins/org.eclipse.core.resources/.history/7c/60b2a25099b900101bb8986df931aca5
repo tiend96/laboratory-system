@@ -1,0 +1,156 @@
+package com.laboratory.frontend.client.view;
+
+import java.util.List;
+
+import com.google.gwt.user.client.ui.FlexTable;
+import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.VerticalPanel;
+import com.laboratory.frontend.client.service.PatientService;
+import com.laboratory.frontend.client.service.callback.PatientCallback;
+import com.laboratory.frontend.client.model.Patient;
+
+import com.google.gwt.user.client.ui.TextBox;
+import com.google.gwt.event.dom.client.KeyUpHandler;
+import com.google.gwt.event.dom.client.KeyUpEvent;
+
+public class PatientView extends VerticalPanel {
+	
+	private FlexTable patientTable;
+    private Label statusLabel;
+    private TextBox searchBox;
+    
+    private PatientService patientService;
+    
+    public PatientView() {
+    	patientService = new PatientService();
+    	buildUI();
+    	loadPatients();
+    }
+    
+    private void buildUI() {
+    	
+    	this.setSpacing(15);
+    	Label title = new Label("Patienten-Liste");
+    	this.add(title);
+    	
+    	searchBox = new TextBox();
+        searchBox.setWidth("300px");
+        searchBox.getElement().setAttribute("placeholder", "Suche nach Name, Patientennummer oder Geburtstag");
+        
+        searchBox.addKeyUpHandler(new KeyUpHandler() {
+            @Override
+            public void onKeyUp(KeyUpEvent event) {
+                String searchTerm = searchBox.getText().trim();
+                performSearch(searchTerm);
+            }
+        });
+        
+        this.add(searchBox);
+    	
+    	patientTable = new FlexTable();
+    	patientTable.setBorderWidth(1);
+    	
+    	createTableHeader();
+    	
+    	this.add(patientTable);
+    	
+    	statusLabel = new Label("");
+    	this.add(statusLabel);
+    }
+    
+    private void performSearch(String searchTerm) {
+        
+        if (searchTerm.isEmpty()) {
+            loadPatients();
+            return;
+        }
+        
+        patientService.searchPatients(searchTerm, new PatientCallback() {
+            
+            @Override
+            public void onSuccess(List<Patient> patients) {
+                displayPatients(patients);
+                
+                if (patients.isEmpty()) {
+                    statusLabel.setText("Keine Patienten gefunden für: " + searchTerm);
+                } else {
+                    statusLabel.setText(patients.size() + " Patienten gefunden.");
+                }
+            }
+            
+            @Override
+            public void onError(String errorMessage) {
+                statusLabel.setText("Fehler bei der Suche: " + errorMessage);
+            }
+        });
+    }
+    
+    
+    
+    private void createTableHeader() {
+        patientTable.setText(0, 0, "ID");
+        patientTable.setText(0, 1, "Vorname");
+        patientTable.setText(0, 2, "Nachname");
+        patientTable.setText(0, 3, "Patientennummer");
+        patientTable.setText(0, 4, "Geburtsdatum");
+        patientTable.setText(0, 5, "Geschlecht");
+    }
+    
+    private void loadPatients() {
+    	
+    	patientService.getAllPatients(new PatientCallback() {
+    		 
+    		@Override
+    		public void onSuccess(List<Patient> patients) {
+    			displayPatients(patients);
+    			statusLabel.setText(patients.size() + " Patienten geladen.");
+    		}
+    		
+    		@Override
+    		public void onError(String errorMessage) {
+    			statusLabel.setText("Fehler: " + errorMessage);
+    		}
+    	});
+    }
+    
+    private void displayPatients(List<Patient> patients) {
+    	while (patientTable.getRowCount() > 1) {
+    		patientTable.removeRow(1);
+    	}
+    	
+    	for (int i = 0; i < patients.size(); i++) {
+    		Patient patient = patients.get(i);
+    		
+    		int row = i + 1;
+            patientTable.setText(row, 0, String.valueOf(patient.getId()));
+            patientTable.setText(row, 1, patient.getFirstName());
+            patientTable.setText(row, 2, patient.getLastName());
+            patientTable.setText(row, 3, patient.getPatientNumber());
+            patientTable.setText(row, 4, formatGermanDate(patient.getDateOfBirth()));
+            patientTable.setText(row, 5, patient.getGender());
+    	}
+    }
+    
+    private String formatGermanDate(String isoDate) {
+        if (isoDate == null || isoDate.isEmpty()) {
+            return "";
+        }
+        
+        try {
+            String[] parts = isoDate.split("-");
+            
+            if (parts.length == 3) {
+                String year = parts[0];   // "1990"
+                String month = parts[1];  // "06"
+                String day = parts[2];    // "15"
+                
+                return day + "." + month + "." + year;
+            }
+            
+            return isoDate; 
+        } catch (Exception e) {
+            return isoDate;
+        }
+    }
+
+}

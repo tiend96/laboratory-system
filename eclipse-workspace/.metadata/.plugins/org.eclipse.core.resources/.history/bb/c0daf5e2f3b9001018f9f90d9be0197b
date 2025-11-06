@@ -1,0 +1,121 @@
+package com.laboratory.frontend.client.view;
+
+import java.util.List;
+
+import com.google.gwt.user.client.ui.FlexTable;
+import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.VerticalPanel;
+import com.laboratory.frontend.client.model.TestOrder;
+import com.laboratory.frontend.client.service.TestOrderService;
+import com.laboratory.frontend.client.service.callback.DoctorCallback;
+import com.laboratory.frontend.client.service.callback.TestOrderCallback;
+
+public class TestOrderView extends VerticalPanel {
+	
+	private FlexTable testOrderTable;
+    private Label statusLabel;
+    
+    private TestOrderService testOrderService;
+    
+    public TestOrderView() {
+    	testOrderService = new TestOrderService();
+    	buildUI();
+    	loadTestOrders();
+    }
+    
+    private void buildUI() {
+    	
+    	this.setSpacing(15);
+    	Label title = new Label("Auftrags-Liste");
+    	this.add(title);
+    	
+    	testOrderTable = new FlexTable();
+    	testOrderTable.setBorderWidth(1);
+    	
+    	createTableHeader();
+    	
+    	this.add(testOrderTable);
+    	
+    	statusLabel = new Label("");
+    	this.add(statusLabel);
+    }
+    
+	private void performSearch(String searchTerm) {
+			
+			if(searchTerm.isEmpty()) {
+				loadTestOrders();
+				return;
+			}
+			
+			testOrderService.searchTestOrders(searchTerm, new TestOrderCallback() {
+				
+				@Override
+				public void onSuccess(List<TestOrder> testOrders) {
+					displayTestOrder(testOrders);
+					
+					if(testOrders.isEmpty()) {
+						statusLabel.setText("Keine Aufträge gefunden für: " + searchTerm);
+					} else {
+						statusLabel.setText(testOrders.size() + " Aufträge gefunden.");
+					}
+				}
+				
+				@Override
+				public void onError(String errorMessage) {
+					statusLabel.setText("Fehleder bei der Suche: " + errorMessage);
+				}
+				
+			});
+		}
+    
+    private void createTableHeader() {
+        testOrderTable.setText(0, 0, "ID");
+        testOrderTable.setText(0, 1, "Auftragsnummer");
+        testOrderTable.setText(0, 2, "Auftragsdatum");
+        testOrderTable.setText(0, 3, "Status");
+        testOrderTable.setText(0, 4, "Priorität");
+        testOrderTable.setText(0, 5, "Sample Typ");
+        testOrderTable.setText(0, 6, "Patient");
+        testOrderTable.setText(0, 7, "Doktor");
+        testOrderTable.setText(0, 8, "Tests");
+    }
+    
+    private void loadTestOrders() {
+    	
+    	testOrderService.getAllTestOrders(new TestOrderCallback() {
+    		 
+    		@Override
+    		public void onSuccess(List<TestOrder> testOrder) {
+    			displayTestOrder(testOrder);
+    			statusLabel.setText(testOrder.size() + " Aufträge geladen.");
+    		}
+    		
+    		@Override
+    		public void onError(String errorMessage) {
+    			statusLabel.setText("Fehler: " + errorMessage);
+    		}
+    	});
+    }
+    
+    private void displayTestOrder(List<TestOrder> testOrders) {
+    	while (testOrderTable.getRowCount() > 1) {
+    		testOrderTable.removeRow(1);
+    	}
+    	
+    	for (int i = 0; i < testOrders.size(); i++) {
+    		TestOrder testOrder = testOrders.get(i);
+    		
+    		int row = i + 1;
+            testOrderTable.setText(row, 0, String.valueOf(testOrder.getId()));
+            testOrderTable.setText(row, 1, testOrder.getOrderNumber());
+            testOrderTable.setText(row, 2, testOrder.getOrderDate());
+            testOrderTable.setText(row, 3, testOrder.getStatus());
+            testOrderTable.setText(row, 4, testOrder.getPriority());
+            testOrderTable.setText(row, 5, testOrder.getSampleType());
+            testOrderTable.setText(row, 6, testOrder.getPatientName());
+            testOrderTable.setText(row, 7, testOrder.getDoctorName());
+            testOrderTable.setText(row, 8, testOrder.getTestTypeNames());
+    	}
+    }
+
+}

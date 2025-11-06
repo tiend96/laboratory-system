@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="laborbefund"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20">
+
+    <!-- ========== PATIENT DATEN ========== -->
+    <parameter name="patientFirstName" class="java.lang.String"/>
+    <parameter name="patientLastName" class="java.lang.String"/>
+    <parameter name="patientNumber" class="java.lang.String"/>
+    <parameter name="patientDateOfBirth" class="java.lang.String"/>
+    <parameter name="patientGender" class="java.lang.String"/>
+    
+    <!-- ========== ARZT DATEN ========== -->
+    <parameter name="doctorFirstName" class="java.lang.String"/>
+    <parameter name="doctorLastName" class="java.lang.String"/>
+    <parameter name="practiceName" class="java.lang.String"/>
+    <parameter name="doctorPhone" class="java.lang.String"/>
+    <parameter name="doctorEmail" class="java.lang.String"/>
+    
+    <!-- ========== AUFTRAGS DATEN ========== -->
+    <parameter name="orderNumber" class="java.lang.String"/>
+    <parameter name="orderDate" class="java.lang.String"/>
+    <parameter name="completionDate" class="java.lang.String"/>
+    <parameter name="sampleType" class="java.lang.String"/>
+    <parameter name="priority" class="java.lang.String"/>
+    
+    <!-- ========== OPTIONAL ========== -->
+    <parameter name="comments" class="java.lang.String"/>
+
+    <!-- ========== FIELDS FÜR RESULTENTRIES ========== -->
+    <field name="parameterName" class="java.lang.String"/>
+    <field name="value" class="java.lang.String"/>
+    <field name="unit" class="java.lang.String"/>
+    <field name="referenceRange" class="java.lang.String"/>
+    <field name="abnormal" class="java.lang.Boolean"/>
+
+    <!-- ========== TITLE BAND ========== -->
+    <title>
+        <band height="80">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="40"/>
+                <textElement textAlignment="Center">
+                    <font size="28" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LABORBEFUND]]></text>
+            </staticText>
+            
+            <line>
+                <reportElement x="0" y="50" width="555" height="1"/>
+            </line>
+        </band>
+    </title>
+
+    <!-- ========== PAGE HEADER ========== -->
+    <pageHeader>
+        <band height="220">
+            
+            <!-- PATIENT INFORMATION (LINKE SPALTE) -->
+            <staticText>
+                <reportElement x="0" y="10" width="260" height="20"/>
+                <textElement>
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[PATIENT]]></text>
+            </staticText>
+            
+            <textField>
+                <reportElement x="0" y="35" width="260" height="18"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{patientFirstName} + " " + $P{patientLastName}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="0" y="55" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Pat.-Nr.: " + $P{patientNumber}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="0" y="75" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Geb.: " + $P{patientDateOfBirth}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="0" y="95" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Geschlecht: " + $P{patientGender}]]></textFieldExpression>
+            </textField>
+            
+            
+            <!-- ARZT INFORMATION (RECHTE SPALTE) -->
+            <staticText>
+                <reportElement x="295" y="10" width="260" height="20"/>
+                <textElement>
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[EINSENDER]]></text>
+            </staticText>
+            
+            <textField>
+                <reportElement x="295" y="35" width="260" height="18"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{doctorFirstName} + " " + $P{doctorLastName}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="295" y="55" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{practiceName}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="295" y="75" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Tel.: " + $P{doctorPhone}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="295" y="95" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{doctorEmail}]]></textFieldExpression>
+            </textField>
+            
+            
+            <!-- TRENNLINIE -->
+            <line>
+                <reportElement x="0" y="125" width="555" height="1"/>
+            </line>
+            
+            
+            <!-- AUFTRAGS INFORMATION -->
+            <staticText>
+                <reportElement x="0" y="135" width="555" height="20"/>
+                <textElement>
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[AUFTRAGS-INFORMATION]]></text>
+            </staticText>
+            
+            <textField>
+                <reportElement x="0" y="160" width="180" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Auftrag: " + $P{orderNumber}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="190" y="160" width="180" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Eingang: " + $P{orderDate}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="380" y="160" width="175" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Abschluss: " + $P{completionDate}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="0" y="180" width="180" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Probe: " + $P{sampleType}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="190" y="180" width="180" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>

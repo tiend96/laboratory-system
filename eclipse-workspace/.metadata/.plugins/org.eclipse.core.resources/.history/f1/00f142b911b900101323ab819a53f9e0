@@ -1,0 +1,123 @@
+package com.laboratory.frontend.client.service;
+
+import com.google.gwt.http.client.Request;
+import com.google.gwt.http.client.RequestBuilder;
+import com.google.gwt.http.client.RequestCallback;
+import com.google.gwt.http.client.RequestException;
+import com.google.gwt.http.client.Response;
+import com.google.gwt.json.client.JSONArray;
+import com.google.gwt.json.client.JSONObject;
+import com.google.gwt.json.client.JSONParser;
+import com.google.gwt.json.client.JSONValue;
+import com.google.gwt.user.client.ui.Label;
+import com.laboratory.frontend.client.service.callback.TestResultCallback;
+import com.laboratory.frontend.client.model.TestResult;
+import java.util.List;
+import java.util.ArrayList;
+
+
+public class TestResultService {
+	
+	private static String url = "http://localhost:8080/api/results";
+
+    public void getAllTestResults(TestResultCallback callback) {
+    	
+    	RequestBuilder builder = new RequestBuilder(RequestBuilder.GET, url);
+    	
+    	try {
+    		builder.sendRequest(null, new RequestCallback() {
+    			@Override
+    			public void onResponseReceived(Request request, Response response) {
+    				try {
+    					String jsonText = response.getText();
+    					List<TestResult> orders = parseTestResults(jsonText);
+    					callback.onSuccess(orders);
+    				}catch(Exception e) {
+    					callback.onError("Parse-Fehler: " + e.getMessage());
+    				}
+    			}
+    			@Override 
+				public void onError(Request request, Throwable exception) {
+					callback.onError("Request-Fehler: " + exception.getMessage());
+    			}
+    		});
+    		
+    		
+    	}catch(RequestException e) {
+    		callback.onError("Exception: " + e.getMessage());
+    	}
+    	
+    }
+    
+    private List<TestResult> parseTestResults(String jsonText){
+    	
+    	List<TestResult> results = new ArrayList<>();
+    	JSONValue jsonValue = JSONParser.parseStrict(jsonText);
+    	JSONArray jsonArray = jsonValue.isArray();
+    	
+    	if (jsonArray != null) {
+    		for (int i = 0; i < jsonArray.size(); i++) {
+    			JSONObject orderJson = jsonArray.get(i).isObject();
+    			
+    			if(orderJson != null) {
+    				Long id = (long) orderJson.get("id").isNumber().doubleValue();
+					String completionDate = orderJson.get("completionDate").isString().stringValue();
+					String comments = orderJson.get("comments").isString().stringValue();
+					
+					
+					JSONValue testOrderValue = orderJson.get("testOrder");
+					if(testOrderValue != null) {
+						JSONObject testOrderJson = testOrderValue.isObject();
+						if(testOrderJson != null) {
+							String testOrderNumber = testOrderJson.get("orderNumber").isString().stringValue();
+
+						}
+					}
+					
+					String resultEntries = "";
+					
+					JSONValue resultEntriesValue = orderJson.get("resultEntries");
+					if(resultEntriesValue != null) {
+						JSONArray resultEntriesArray = resultEntriesValue.isArray();
+						if(resultEntriesArray != null) {
+							StringBuilder sb = new StringBuilder();
+							for (int j = 0; j < resultEntriesArray.size(); j++) {
+								JSONObject resultEntryJson = resultEntriesArray.get(j).isObject();
+								if(resultEntryJson != null) {
+									JSONValue orderNumberValue = resultEntryJson.get("orderNumber");
+								
+									if (orderNumberValue != null && orderNumberValue.isString() != null) {
+	                                    String name = orderNumberValue.isString().stringValue();
+	                                    
+	                                    if (sb.length() > 0) {
+	                                        sb.append(", ");
+	                                    }
+	                                    sb.append(name);
+									}
+								}
+							}
+							
+							resultEntries = sb.toString();
+							
+						}
+					}
+					
+					TestResult result = new TestResult(
+							id,
+							completionDate,
+							comments,
+							testOrderNumber,
+							resultEntries
+							);
+					
+					results.add(result);
+					
+    			}
+    			  			
+    		}
+    	}
+    	
+    	return results;
+    }
+
+}

@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports
+              http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="laborbefund"
+              pageWidth="595"
+              pageHeight="842"
+              columnWidth="555"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20">
+
+    <parameter name="patientFirstName" class="java.lang.String"/>
+    <parameter name="patientLastName" class="java.lang.String"/>
+    <parameter name="patientNumber" class="java.lang.String"/>
+    <parameter name="patientDateOfBirth" class="java.lang.String"/>
+    <parameter name="patientGender" class="java.lang.String"/>
+    
+    <parameter name="doctorFirstName" class="java.lang.String"/>
+    <parameter name="doctorLastName" class="java.lang.String"/>
+    <parameter name="practiceName" class="java.lang.String"/>
+    <parameter name="doctorPhone" class="java.lang.String"/>
+    <parameter name="doctorEmail" class="java.lang.String"/>
+    
+    <parameter name="orderNumber" class="java.lang.String"/>
+    <parameter name="orderDate" class="java.lang.String"/>
+    <parameter name="completionDate" class="java.lang.String"/>
+    <parameter name="sampleType" class="java.lang.String"/>
+    <parameter name="priority" class="java.lang.String"/>
+    
+    <parameter name="comments" class="java.lang.String"/>
+
+    <field name="parameterName" class="java.lang.String"/>
+    <field name="value" class="java.lang.String"/>
+    <field name="unit" class="java.lang.String"/>
+    <field name="referenceRange" class="java.lang.String"/>
+    <field name="abnormal" class="java.lang.Boolean"/>
+
+    <title>
+        <band height="80">
+            <staticText>
+                <reportElement x="0" y="0" width="555" height="40"/>
+                <textElement textAlignment="Center">
+                    <font size="28" isBold="true"/>
+                </textElement>
+                <text><![CDATA[LABORBEFUND]]></text>
+            </staticText>
+            
+            <line>
+                <reportElement x="0" y="50" width="555" height="1"/>
+            </line>
+        </band>
+    </title>
+
+    <pageHeader>
+        <band height="220">
+            
+            <staticText>
+                <reportElement x="0" y="10" width="260" height="20"/>
+                <textElement>
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[PATIENT]]></text>
+            </staticText>
+            
+            <textField>
+                <reportElement x="0" y="35" width="260" height="18"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{patientFirstName} + " " + $P{patientLastName}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="0" y="55" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Pat.-Nr.: " + $P{patientNumber}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="0" y="75" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Geb.: " + $P{patientDateOfBirth}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="0" y="95" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Geschlecht: " + $P{patientGender}]]></textFieldExpression>
+            </textField>
+            
+            <staticText>
+                <reportElement x="295" y="10" width="260" height="20"/>
+                <textElement>
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[EINSENDER]]></text>
+            </staticText>
+            
+            <textField>
+                <reportElement x="295" y="35" width="260" height="18"/>
+                <textElement>
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{doctorFirstName} + " " + $P{doctorLastName}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="295" y="55" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{practiceName}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="295" y="75" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Tel.: " + $P{doctorPhone}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="295" y="95" width="260" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{doctorEmail}]]></textFieldExpression>
+            </textField>
+            
+            <line>
+                <reportElement x="0" y="125" width="555" height="1"/>
+            </line>
+            
+            <staticText>
+                <reportElement x="0" y="135" width="555" height="20"/>
+                <textElement>
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[AUFTRAGS-INFORMATION]]></text>
+            </staticText>
+            
+            <textField>
+                <reportElement x="0" y="160" width="180" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Auftrag: " + $P{orderNumber}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="190" y="160" width="180" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Eingang: " + $P{orderDate}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="380" y="160" width="175" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Abschluss: " + $P{completionDate}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="0" y="180" width="180" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Probe: " + $P{sampleType}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="190" y="180" width="180" height="18"/>
+                <textElement>
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Priorität: " + $P{priority}]]></textFieldExpression>
+            </textField>
+            
+            <line>
+                <reportElement x="0" y="210" width="555" height="1"/>
+            </line>
+            
+        </band>
+    </pageHeader>
+
+    <columnHeader>
+        <band height="40">
+            <staticText>
+                <reportElement x="0" y="10" width="555" height="20"/>
+                <textElement textAlignment="Center">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[TESTERGEBNISSE]]></text>
+            </staticText>
+            
+            <staticText>
+                <reportElement mode="Opaque" x="0" y="35" width="200" height="20" backcolor="#E0E0E0"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[  Parameter]]></text>
+            </staticText>
+            
+            <staticText>
+                <reportElement mode="Opaque" x="200" y="35" width="80" height="20" backcolor="#E0E0E0"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Wert]]></text>
+            </staticText>
+            
+            <staticText>
+                <reportElement mode="Opaque" x="280" y="35" width="80" height="20" backcolor="#E0E0E0"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Einheit]]></text>
+            </staticText>
+            
+            <staticText>
+                <reportElement mode="Opaque" x="360" y="35" width="160" height="20" backcolor="#E0E0E0"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Referenzbereich]]></text>
+            </staticText>
+            
+            <staticText>
+                <reportElement mode="Opaque" x="520" y="35" width="35" height="20" backcolor="#E0E0E0"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[!]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="25">
+            <textField>
+                <reportElement x="0" y="0" width="200" height="20"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Left" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA["  " + $F{parameterName}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="200" y="0" width="80" height="20"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{value}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="280" y="0" width="80" height="20"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{unit}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="360" y="0" width="160" height="20"/>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{referenceRange}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="520" y="0" width="35" height="20">
+                    <printWhenExpression><![CDATA[$F{abnormal} == true]]></printWhenExpression>
+                </reportElement>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["!"]]></textFieldExpression>
+            </textField>
+            
+            <staticText>
+                <reportElement x="520" y="0" width="35" height="20">
+                    <printWhenExpression><![CDATA[$F{abnormal} == false || $F{abnormal} == null]]></printWhenExpression>
+                </reportElement>
+                <box>
+                    <pen lineWidth="0.5"/>
+                </box>
+                <text><![CDATA[]]></text>
+            </staticText>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="60">
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="0" width="555" height="20"/>
+                <textElement>
+                    <font size="8" isItalic="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Kommentar: " + $P{comments}]]></textFieldExpression>
+            </textField>
+            
+            <textField>
+                <reportElement x="0" y="25" width="555" height="15"/>
+                <textElement textAlignment="Center">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Seite " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+</jasperReport>

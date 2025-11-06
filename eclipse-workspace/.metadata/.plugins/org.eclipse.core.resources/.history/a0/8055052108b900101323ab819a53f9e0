@@ -1,0 +1,85 @@
+package com.laboratory.frontend.client.view;
+
+import java.util.List;
+
+import com.google.gwt.user.client.ui.FlexTable;
+import com.google.gwt.user.client.ui.Label;
+import com.laboratory.frontend.client.model.TestOrder;
+import com.laboratory.frontend.client.service.TestOrderService;
+import com.laboratory.frontend.client.service.callback.TestOrderCallback;
+
+public class TestOrderView extends VerticalPanel {
+	
+	private FlexTable testOrderTable;
+    private Label statusLabel;
+    
+    private TestOrderService testOrderService;
+    
+    public TestOrderView() {
+    	testOrderService = new TestOrderService();
+    	buildUI();
+    	loadTestOrders();
+    }
+    
+    private void buildUI() {
+    	
+    	this.setSpacing(15);
+    	Label title = new Label("Patienten-Liste");
+    	this.add(title);
+    	
+    	patientTable = new FlexTable();
+    	patientTable.setBorderWidth(1);
+    	
+    	createTableHeader();
+    	
+    	this.add(patientTable);
+    	
+    	statusLabel = new Label("");
+    	this.add(statusLabel);
+    }
+    
+    private void createTableHeader() {
+        patientTable.setText(0, 0, "ID");
+        patientTable.setText(0, 1, "Vorname");
+        patientTable.setText(0, 2, "Nachname");
+        patientTable.setText(0, 3, "Patientennummer");
+        patientTable.setText(0, 4, "Geburtsdatum");
+        patientTable.setText(0, 5, "Geschlecht");
+    }
+    
+    private void loadPatients() {
+    	
+    	patientService.getAllPatients(new PatientCallback() {
+    		 
+    		@Override
+    		public void onSuccess(List<Patient> patients) {
+    			displayPatients(patients);
+    			statusLabel.setText(patients.size() + " Patienten geladen.");
+    		}
+    		
+    		@Override
+    		public void onError(String errorMessage) {
+    			statusLabel.setText("Fehler: " + errorMessage);
+    		}
+    	});
+    }
+    
+    private void displayPatients(List<Patient> patients) {
+    	while (patientTable.getRowCount() > 1) {
+    		patientTable.removeRow(1);
+    	}
+    	
+    	for (int i = 0; i < patients.size(); i++) {
+    		Patient patient = patients.get(i);
+    		
+    		int row = i + 1;
+            patientTable.setText(row, 0, String.valueOf(patient.getId()));
+            patientTable.setText(row, 1, patient.getFirstName());
+            patientTable.setText(row, 2, patient.getLastName());
+            patientTable.setText(row, 3, patient.getPatientNumber());
+            patientTable.setText(row, 4, patient.getDateOfBirth());
+            patientTable.setText(row, 5, patient.getGender());
+    	}
+    }
+
+}

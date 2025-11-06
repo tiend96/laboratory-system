@@ -1,0 +1,34 @@
+package com.laboratory.laboratory_system.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import java.util.List;
+
+@Entity
+@Table(name = "test_results")
+public class TestResult {
+
+	@Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    
+    @Column(nullable = false)
+    private LocalDateTime completionDate;
+    
+    @Column(length = 1000)
+    private String comments;
+    
+    @OneToOne
+    @JoinColumn(name = "test_order_id")
+    private TestOrder testOrder;
+    
+    public TestResult() {
+    }
+    
+    public TestResult(LocalDateTime completionDate, String comments) {
+        this.completionDate = completionDate;
+        this.completionDate = completionDate;
+    }
+	
+	
+}

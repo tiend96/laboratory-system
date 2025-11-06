@@ -1,0 +1,44 @@
+package com.laboratory.laboratory_system.controller;
+
+import com.laboratory.laboratory_system.entity.Patient;
+import com.laboratory.laboratory_system.entity.TestOrder;
+import com.laboratory.laboratory_system.service.PatientService;
+import com.laboratory.laboratory_system.service.TestOrderService;
+
+import java.util.List;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/testorder")
+public class TestOrderController {
+	
+	private final TestOrderService testOrderService;
+	
+
+	public TestOrderController(TestOrderService testOrderService) {
+	    this.testOrderService =testOrderService;
+	}
+	
+	@GetMapping
+	public List<TestOrder> getAllPatients() {
+		return testOrderService.getAllTestOrder();
+	}
+	
+	@GetMapping("/{id}")
+	public TestOrder getTestOrderById(@PathVariable Long id) {
+		return testOrderService.getTestOrderById(id);
+	}
+	
+	@PostMapping
+	public Patient createPatient(@RequestBody Patient patient) {
+		return patientService.savePatient(patient);
+	}
+	
+	@DeleteMapping("/{id}")
+	public String deleteTestOrderById(@PathVariable Long id) {
+		testOrderService.deleteTestOrder(id);
+		return "TestOrder with id " + id + " deleted successfully";
+	}
+
+}

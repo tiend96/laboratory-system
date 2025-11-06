@@ -1,0 +1,28 @@
+package com.laboratory.frontend.client;
+
+import com.google.gwt.core.client.EntryPoint;
+import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.RootPanel;
+import com.google.gwt.user.client.ui.VerticalPanel;
+
+public class Laboratory_frontend implements EntryPoint {
+    
+	@Override
+	public void onModuleLoad() {
+	    VerticalPanel mainLayout = new VerticalPanel();
+	    mainLayout.setSpacing(20);
+	    mainLayout.setWidth("100%");
+	    
+	    Label header = new Label("Laboratory Order Management System");
+	    header.getElement().getStyle().setFontSize(24, com.google.gwt.dom.client.Style.Unit.PX);
+	    header.getElement().getStyle().setFontWeight(com.google.gwt.dom.client.Style.FontWeight.BOLD);
+	    
+	    mainLayout.add(header);
+	    
+	    Label test = new Label("Hier kommt unser Content!");
+	    mainLayout.add(test);
+	    RootPanel.get().add(mainLayout);	    
+	}
+	
+	
+}

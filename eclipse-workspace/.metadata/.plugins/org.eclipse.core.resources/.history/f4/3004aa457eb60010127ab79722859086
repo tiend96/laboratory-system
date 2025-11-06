@@ -1,0 +1,5 @@
+package com.laboratory.laboratory_system.repository;
+
+public interface TestOrderRepository {
+
+}

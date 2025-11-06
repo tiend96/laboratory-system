@@ -1,0 +1,52 @@
+package com.laboratory.frontend.client.service;
+
+import com.google.gwt.http.client.Request;
+import com.google.gwt.http.client.RequestBuilder;
+import com.google.gwt.http.client.RequestCallback;
+import com.google.gwt.http.client.RequestException;
+import com.google.gwt.http.client.Response;
+import com.google.gwt.json.client.JSONArray;
+import com.google.gwt.json.client.JSONObject;
+import com.google.gwt.json.client.JSONParser;
+import com.google.gwt.json.client.JSONValue;
+import com.google.gwt.user.client.ui.Label;
+import com.laboratory.frontend.client.service.callback.TestResultCallback;
+import com.laboratory.frontend.client.model.TestResult;
+import java.util.List;
+import java.util.ArrayList;
+
+
+public class TestResultService {
+	
+	private static String url = "http://localhost:8080/api/orders";
+
+    public void getAllTestResults(TestResultCallback callback) {
+    	
+    	RequestBuilder builder = new RequestBuilder(RequestBuilder.GET, url);
+    	
+    	try {
+    		builder.sendRequest(null, new RequestCallback() {
+    			@Override
+    			public void onResponseReceived(Request request, Response response) {
+    				try {
+    					String jsonText = response.getText();
+    					List<TestResult> orders = parseTestResults(jsonText);
+    					callback.onSuccess(orders);
+    				}catch(Exception e) {
+    					callback.onError("Parse-Fehler: " + e.getMessage());
+    				}
+    			}
+    			@Override 
+				public void onError(Request request, Throwable exception) {
+					callback.onError("Request-Fehler: " + exception.getMessage());
+    			}
+    		});
+    		
+    		
+    	}catch(RequestException e) {
+    		callback.onError("Exception: " + e.getMessage());
+    	}
+    	
+    }
+
+}

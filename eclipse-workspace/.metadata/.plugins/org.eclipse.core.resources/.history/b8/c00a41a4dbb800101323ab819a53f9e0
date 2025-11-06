@@ -1,0 +1,31 @@
+package com.laboratory.frontend.client.view;
+
+import java.util.List;
+
+import com.google.gwt.user.client.ui.FlexTable;
+import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.VerticalPanel;
+import com.laboratory.frontend.client.service.PatientService;
+
+public class PatientView extends VerticalPanel {
+	
+	private FlexTable patientTable;
+    private Label statusLabel;
+    
+    private PatientService patientService;
+    
+    public PatientView() {
+    	patientService = new PatientService();
+    	buildUI();
+    	loadPatients();
+    }
+    
+    private void buildUI() {
+    	
+    }
+    
+    private void loadPatients() {
+    	
+    }
+
+}

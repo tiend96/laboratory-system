@@ -1,0 +1,136 @@
+package com.laboratory.frontend.client.service;
+
+import com.google.gwt.http.client.Request;
+import com.google.gwt.http.client.RequestBuilder;
+import com.google.gwt.http.client.RequestCallback;
+import com.google.gwt.http.client.RequestException;
+import com.google.gwt.http.client.Response;
+import com.google.gwt.json.client.JSONArray;
+import com.google.gwt.json.client.JSONObject;
+import com.google.gwt.json.client.JSONParser;
+import com.google.gwt.json.client.JSONValue;
+import com.google.gwt.user.client.ui.Label;
+import com.laboratory.frontend.client.service.callback.TestOrderCallback;
+import com.laboratory.frontend.client.model.TestOrder;
+import java.util.List;
+import java.util.ArrayList;
+
+public class TestOrderService {
+	
+	private static String url = "http://localhost:8080/api/orders";
+
+    public void getAllTestOrders(TestOrderCallback callback) {
+    	
+    	RequestBuilder builder = new RequestBuilder(RequestBuilder.GET, url);
+    	
+    	try {
+    		builder.sendRequest(null, new RequestCallback() {
+    			@Override
+    			public void onResponseReceived(Request request, Response response) {
+    				try {
+    					String jsonText = response.getText();
+    					 com.google.gwt.core.client.GWT.log("Received JSON: " + jsonText);
+    					List<TestOrder> orders = parseTestOrders(jsonText);
+    					callback.onSuccess(orders);
+    				}catch(Exception e) {
+    					com.google.gwt.core.client.GWT.log("Parse error: " + e.getMessage());
+    					callback.onError("Parse-Fehler: " + e.getMessage());
+    				}
+    			}
+    			@Override 
+				public void onError(Request request, Throwable exception) {
+					callback.onError("Request-Fehler: " + exception.getMessage());
+    			}
+    		});
+    		
+    		
+    	}catch(RequestException e) {
+    		callback.onError("Exception: " + e.getMessage());
+    	}
+    	
+    }
+    
+    private List<TestOrder> parseTestOrders(String jsonText){
+    	
+    	List<TestOrder> orders = new ArrayList<>();
+    	JSONValue jsonValue = JSONParser.parseStrict(jsonText);
+    	JSONArray jsonArray = jsonValue.isArray();
+    	
+    	if (jsonArray != null) {
+    		for (int i = 0; i < jsonArray.size(); i++) {
+    			JSONObject orderJson = jsonArray.get(i).isObject();
+    			
+    			if(orderJson != null) {
+    				Long id = (long) orderJson.get("id").isNumber().doubleValue();
+					String orderNumber = orderJson.get("orderNumber").isString().stringValue();
+					String orderDate = orderJson.get("orderDate").isString().stringValue();
+					String status = orderJson.get("status").isString().stringValue();
+					String priority = orderJson.get("priority").isString().stringValue();
+					String sampleType = orderJson.get("samepleType").isString().stringValue();
+					
+					String patientName = "";
+					
+					JSONValue patientValue = orderJson.get("patient");
+					if(patientValue != null) {
+						JSONObject patientJson = patientValue.isObject();
+						if(patientJson != null) {
+							String firstName = patientJson.get("firstName").isString().stringValue();
+							String lastName = patientJson.get("lastName").isString().stringValue();
+							patientName = firstName + " " + lastName;
+						}
+					}
+					
+					String doctorName = "";
+					JSONValue doctorValue = orderJson.get("doctor");
+					if(doctorValue != null) {
+						JSONObject doctorJson = doctorValue.isObject();
+						if(doctorJson != null) {
+							String firstName = doctorJson.get("firstName").isString().stringValue();
+							String lastName = doctorJson.get("lastName").isString().stringValue();
+							doctorName = firstName + " " + lastName;
+						}
+					}
+					
+					String testTypeNames = "";
+					
+					JSONValue testTypesValue = orderJson.get("testTypes");
+					if(testTypesValue != null) {
+						JSONArray testTypesArray = testTypesValue.isArray();
+						if(testTypesArray != null) {
+							List<String> names = new ArrayList<>();
+							for (int j= 0; j < testTypesArray.size(); j++) {
+								JSONObject testTypeJson = testTypesArray.get(j).isObject();
+								if(testTypeJson != null) {
+									String name = testTypeJson.get("name").isString().stringValue();
+									names.add(name);
+								}
+							}
+							
+							testTypeNames = String.join(", ",names);
+							
+						}
+					}
+					
+					TestOrder order = new TestOrder(
+							id,
+							orderNumber,
+							orderDate,
+							status,
+							priority,
+							sampleType,
+							patientName,
+							doctorName,
+							testTypeNames
+							);
+					
+					orders.add(order);
+					
+    			}
+    			  			
+    		}
+    	}
+    	
+    	return orders;
+    }
+
+}

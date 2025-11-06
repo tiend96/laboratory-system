@@ -1,0 +1,51 @@
+package com.laboratory.laboratory_system.report;
+
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.springframework.stereotype.Service;
+
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+
+@Service
+public class ReportServiceImpl implements ReportService {
+
+    @Override
+    public byte[] generateTestResultPdf(
+    		String patientName,
+    		String doctorName,
+    		String orderId,
+    		String completionDate) throws Exception {
+        
+        InputStream templateStream = getClass()
+                .getResourceAsStream("/reports/minimal_report.jrxml");
+        
+        if (templateStream == null) {
+            throw new RuntimeException("Template not found!");
+        }
+        
+        JasperReport jasperReport = JasperCompileManager.compileReport(templateStream);
+        
+        Map<String, Object> parameters = new HashMap<>();
+        parameters.put("patientName", patientName);
+        parameters.put("doctorName", doctorName);
+        parameters.put("orderId", orderId);
+        parameters.put("testData", completionDate);
+        
+        JasperPrint jasperPrint = JasperFillManager.fillReport(
+                jasperReport, 
+                parameters, 
+                new JREmptyDataSource()
+        );
+        
+        byte[] pdfBytes = JasperExportManager.exportReportToPdf(jasperPrint);
+        
+        return pdfBytes;
+    }
+}

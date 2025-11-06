@@ -1,0 +1,47 @@
+package com.laboratory.laboratory_system.service;
+
+import com.laboratory.laboratory_system.entity.TestResult;
+import com.laboratory.laboratory_system.entity.ResultEntry;
+import com.laboratory.laboratory_system.repository.TestResultRepository;
+import com.laboratory.laboratory_system.repository.ResultEntryRepository;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+@Service
+public class ResultEntryServiceImpl implements ResultEntryService {
+	
+	private final TestResultRepository testResultRepository;
+	private final ResultEntryRepository resultEntryRepository;
+	
+	public ResultEntryServiceImpl(
+			TestResultRepository testResultRepository,
+			ResultEntryRepository resultEntryRepository) {
+		this.testResultRepository = testResultRepository;
+		this.resultEntryRepository = resultEntryRepository;
+	}
+
+	@Override
+	public ResultEntry saveResultEntry(ResultEntry resultEntry) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+	@Override
+	public List<ResultEntry> getAllResultEntry() {
+		return resultEntryRepository.findAll();
+	}
+
+	@Override
+	public ResultEntry getResultEntryById(Long id) {
+		return resultEntryRepository.findById(id).
+				orElseThrow( () -> new throw RuntimeException("resultEntry can not be empty."));
+	}
+
+	@Override
+	public void deleteResultEntry(Long id) {
+		// TODO Auto-generated method stub
+		
+	}
+
+}

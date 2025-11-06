@@ -1,0 +1,319 @@
+package com.laboratory.frontend.client.view;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
+import com.google.gwt.event.dom.client.ClickEvent;
+import com.google.gwt.event.dom.client.ClickHandler;
+import com.google.gwt.event.dom.client.KeyUpEvent;
+import com.google.gwt.event.dom.client.KeyUpHandler;
+import java.util.Collections;
+
+import com.google.gwt.user.client.ui.Button;
+import com.google.gwt.user.client.ui.DialogBox;
+import com.google.gwt.user.client.ui.FlexTable;
+import com.google.gwt.user.client.ui.Grid;
+import com.google.gwt.user.client.ui.HorizontalPanel;
+import com.google.gwt.user.client.ui.HTMLTable.Cell;
+import com.google.gwt.user.client.ui.Label;
+import com.google.gwt.user.client.ui.ListBox;
+import com.google.gwt.user.client.ui.TextBox;
+import com.google.gwt.user.client.ui.VerticalPanel;
+import com.laboratory.frontend.client.model.Doctor;
+import com.laboratory.frontend.client.model.TestOrder;
+import com.laboratory.frontend.client.service.TestOrderService;
+import com.laboratory.frontend.client.service.callback.DoctorCallback;
+import com.laboratory.frontend.client.service.callback.TestOrderCallback;
+
+public class TestOrderView extends VerticalPanel {
+	
+	private FlexTable testOrderTable;
+    private Label statusLabel;
+    private TextBox searchBox;
+    
+    private TestOrderService testOrderService;
+    
+    public TestOrderView() {
+    	testOrderService = new TestOrderService();
+    	buildUI();
+    	loadTestOrders();
+    }
+    
+    private void buildUI() {
+    	
+    	this.setSpacing(15);
+    	Label title = new Label("Auftrags-Liste");
+    	this.add(title);
+    	
+    	HorizontalPanel topPanel = new HorizontalPanel();
+    	topPanel.setSpacing(10);
+    	
+    	searchBox = new TextBox();
+    	searchBox.setWidth("300px");
+    	searchBox.getElement().setAttribute("placeholder", "Suche nach Aufträge von Patienten oder Doktoren");	    	
+    	
+    	searchBox.addKeyUpHandler(new KeyUpHandler() {
+    		@Override
+    		public void onKeyUp(KeyUpEvent event) {
+    			String searchTerm = searchBox.getText().trim();
+    			performSearch(searchTerm);
+    		}
+    	});
+    	
+    	Button addTestOrderButton = new Button("Neuer Auftrag");
+    	addTestOrderButton.addClickHandler(new ClickHandler(){
+    		@Override
+    		public void onClick(ClickEvent event) {
+    			showAddTestOrderDialog();
+    		}
+    	});
+    	
+    	topPanel.add(searchBox);
+    	topPanel.add(addTestOrderButton);
+    	
+    	this.add(topPanel);
+    	
+    	testOrderTable = new FlexTable();
+    	testOrderTable.setBorderWidth(1);
+    	
+    	createTableHeader();
+    	
+    	this.add(testOrderTable);
+    	
+    	statusLabel = new Label("");
+    	this.add(statusLabel);
+    }
+    
+    private void showAddTestOrderDialog() {
+    	final DialogBox dialogBox = new DialogBox();
+    	dialogBox.setText("Neuen Auftrag anlegen");
+    	dialogBox.setAnimationEnabled(true);
+    	dialogBox.setGlassEnabled(true);
+    	
+    	VerticalPanel dialogPanel = new VerticalPanel();
+    	dialogPanel.setSpacing(10);
+    	
+    	Grid orderGrid = new Grid(4,2);
+    	
+    	orderGrid.setWidget(0, 0, new Label("Auftragsnummer:"));
+    	final TextBox orderNumberBox = new TextBox();
+    	orderGrid.setWidget(0, 1, orderNumberBox);
+        
+        orderGrid.setWidget(1, 0, new Label("Priorität:"));
+        final ListBox priorityListBox = new ListBox();
+        priorityListBox.addItem("NORMAL");
+        priorityListBox.addItem("DRINGEND");
+        priorityListBox.addItem("SOFORT");
+        orderGrid.setWidget(1, 1, priorityListBox);
+        
+        orderGrid.setWidget(2, 0, new Label("Sample Typ:"));
+        final ListBox sampleTypeListBox = new ListBox();
+        sampleTypeListBox.addItem("BLOOD");
+        sampleTypeListBox.addItem("URINE");
+        sampleTypeListBox.addItem("TISSUE");
+        orderGrid.setWidget(2, 1, sampleTypeListBox);
+        
+        orderGrid.setWidget(3, 0, new Label("Tests:"));
+        final TextBox testTypeIdsBox = new TextBox();
+        testTypeIdsBox.getElement().setAttribute("placeholder", "Test-IDs: z.B. 1,2,3");
+        orderGrid.setWidget(3, 1, testTypeIdsBox);
+        
+        dialogPanel.add(orderGrid);
+    }
+    
+	private void performSearch(String searchTerm) {
+			
+			if(searchTerm.isEmpty()) {
+				loadTestOrders();
+				return;
+			}
+			
+			testOrderService.searchTestOrders(searchTerm, new TestOrderCallback() {
+				
+				@Override
+				public void onSuccess(List<TestOrder> testOrders) {
+					displayTestOrder(testOrders);
+					
+					if(testOrders.isEmpty()) {
+						statusLabel.setText("Keine Aufträge gefunden für: " + searchTerm);
+					} else {
+						statusLabel.setText(testOrders.size() + " Aufträge gefunden.");
+					}
+				}
+				
+				@Override
+				public void onError(String errorMessage) {
+					statusLabel.setText("Fehleder bei der Suche: " + errorMessage);
+				}
+				
+			});
+		}
+    
+    private void createTableHeader() {
+        testOrderTable.setText(0, 0, "ID");
+        testOrderTable.setText(0, 1, "Auftragsnummer ↕");
+        testOrderTable.setText(0, 2, "Auftragsdatum ↕");
+        testOrderTable.setText(0, 3, "Status ↕");
+        testOrderTable.setText(0, 4, "Priorität ↕");
+        testOrderTable.setText(0, 5, "Sample Typ");
+        testOrderTable.setText(0, 6, "Patient");
+        testOrderTable.setText(0, 7, "Doktor");
+        testOrderTable.setText(0, 8, "Tests");
+        
+        testOrderTable.getCellFormatter().addStyleName(0, 1, "clickable-header");
+        testOrderTable.getCellFormatter().addStyleName(0, 2, "clickable-header");
+        testOrderTable.getCellFormatter().addStyleName(0, 3, "clickable-header");
+        testOrderTable.getCellFormatter().addStyleName(0, 4, "clickable-header");
+        
+        // ClickHandler für die gesamte Tabelle
+        testOrderTable.addClickHandler(event -> {
+            Cell cell = testOrderTable.getCellForEvent(event);
+            if (cell != null && cell.getRowIndex() == 0) { // Header row
+                int column = cell.getCellIndex();
+                switch(column) {
+                    case 1: // Auftragsnummer
+                        sortByOrderNumber();
+                        break;
+                    case 2: // Auftragsdatum
+                        sortByOrderDate();
+                        break;
+                    case 3: // Status
+                        sortByStatus();
+                        break;
+                    case 4: // Priorität
+                        sortByPriority();
+                        break;
+                }
+            }
+        });
+    }
+    
+    private List<TestOrder> currentOrders = new ArrayList<>();
+    private boolean statusAscending = true;
+    private boolean orderNumberAscending = true;
+    private boolean orderDateAscending = true;
+    private boolean priorityAscending = true;
+
+    private void sortByOrderNumber() {
+        Collections.sort(currentOrders, new Comparator<TestOrder>() {
+            @Override
+            public int compare(TestOrder o1, TestOrder o2) {
+                if (orderNumberAscending) {
+                    return o1.getOrderNumber().compareTo(o2.getOrderNumber());
+                } else {
+                    return o2.getOrderNumber().compareTo(o1.getOrderNumber());
+                }
+            }
+        });
+        orderNumberAscending = !orderNumberAscending;
+        displayTestOrder(currentOrders);
+    }
+
+    private void sortByOrderDate() {
+        Collections.sort(currentOrders, new Comparator<TestOrder>() {
+            @Override
+            public int compare(TestOrder o1, TestOrder o2) {
+                if (orderDateAscending) {
+                    return o1.getOrderDate().compareTo(o2.getOrderDate());
+                } else {
+                    return o2.getOrderDate().compareTo(o1.getOrderDate());
+                }
+            }
+        });
+        orderDateAscending = !orderDateAscending;
+        displayTestOrder(currentOrders);
+    }
+
+    private void sortByStatus() {
+        Collections.sort(currentOrders, new Comparator<TestOrder>() {
+            @Override
+            public int compare(TestOrder o1, TestOrder o2) {
+                if (statusAscending) {
+                    return o1.getStatus().compareTo(o2.getStatus());
+                } else {
+                    return o2.getStatus().compareTo(o1.getStatus());
+                }
+            }
+        });
+        statusAscending = !statusAscending;
+        displayTestOrder(currentOrders);
+    }
+
+    private void sortByPriority() {
+        Collections.sort(currentOrders, new Comparator<TestOrder>() {
+            @Override
+            public int compare(TestOrder o1, TestOrder o2) {
+                if (priorityAscending) {
+                    return o1.getPriority().compareTo(o2.getPriority());
+                } else {
+                    return o2.getPriority().compareTo(o1.getPriority());
+                }
+            }
+        });
+        priorityAscending = !priorityAscending;
+        displayTestOrder(currentOrders);
+    }
+    
+    private void loadTestOrders() {
+    	
+    	testOrderService.getAllTestOrders(new TestOrderCallback() {
+    		 
+    		@Override
+    		public void onSuccess(List<TestOrder> testOrders) {
+    			currentOrders = testOrders;
+    			displayTestOrder(testOrders);
+    			statusLabel.setText(testOrders.size() + " Aufträge geladen.");
+    		}
+    		
+    		@Override
+    		public void onError(String errorMessage) {
+    			statusLabel.setText("Fehler: " + errorMessage);
+    		}
+    	});
+    }
+    
+    private void displayTestOrder(List<TestOrder> testOrders) {
+    	while (testOrderTable.getRowCount() > 1) {
+    		testOrderTable.removeRow(1);
+    	}
+    	
+    	for (int i = 0; i < testOrders.size(); i++) {
+    		TestOrder testOrder = testOrders.get(i);
+    		
+    		int row = i + 1;
+            testOrderTable.setText(row, 0, String.valueOf(testOrder.getId()));
+            testOrderTable.setText(row, 1, testOrder.getOrderNumber());
+            testOrderTable.setText(row, 2, formatGermanDate(testOrder.getOrderDate()));
+            testOrderTable.setText(row, 3, testOrder.getStatus());
+            testOrderTable.setText(row, 4, testOrder.getPriority());
+            testOrderTable.setText(row, 5, testOrder.getSampleType());
+            testOrderTable.setText(row, 6, testOrder.getPatientName());
+            testOrderTable.setText(row, 7, testOrder.getDoctorName());
+            testOrderTable.setText(row, 8, testOrder.getTestTypeNames());
+    	}
+    }
+    
+    private String formatGermanDate(String isoDate) {
+        if (isoDate == null || isoDate.isEmpty()) {
+            return "";
+        }
+        
+        try {
+            String[] parts = isoDate.split("-");
+            
+            if (parts.length == 3) {
+                String year = parts[0];   // "1990"
+                String month = parts[1];  // "06"
+                String day = parts[2];    // "15"
+                
+                return day + "." + month + "." + year;
+            }
+            
+            return isoDate; 
+        } catch (Exception e) {
+            return isoDate;
+        }
+    }
+
+}

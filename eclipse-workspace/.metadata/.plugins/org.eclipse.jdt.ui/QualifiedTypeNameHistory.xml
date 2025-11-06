@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="com.laboratory.laboratory_system.entity.Doctor"/>
+    <fullyQualifiedTypeName name="com.laboratory.laboratory_system.entity.TestResult"/>
+    <fullyQualifiedTypeName name="com.google.gwt.user.client.ui.TextBox"/>
+</qualifiedTypeNameHistroy>

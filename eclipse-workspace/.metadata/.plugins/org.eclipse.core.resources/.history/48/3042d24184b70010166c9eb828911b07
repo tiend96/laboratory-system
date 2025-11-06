@@ -1,0 +1,14 @@
+package com.laboratory.laboratory_system.service;
+
+import org.springframework.stereotype.Service;
+import com.laboratory.laboratory_system.entity.TestOrder;
+import com.laboratory.laboratory_system.repository.TestOrderRepository;
+import com.laboratory.laboratory_system.entity.TestResult;
+import com.laboratory.laboratory_system.repository.TestResultRepository;
+
+import java.util.List;
+
+@Service
+public class TestResultServiceImpl {
+
+}
